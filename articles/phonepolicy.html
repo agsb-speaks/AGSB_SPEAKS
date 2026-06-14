@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A punishment problem, not a phone problem · AGSB Speaks</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .article-body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    .article-body h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 2.5rem 0 0.75rem;
+      color: var(--text);
+    }
+    .article-body p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #d0d0d0;
+      margin-bottom: 1.25rem;
+    }
+    .article-body strong { color: var(--text); font-weight: 600; }
+    .article-body a { color: var(--accent); }
+    .article-body a:hover { text-decoration: underline; }
+
+    .article-hero {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .article-hero-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .article-hero-meta span.tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius);
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .article-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .article-hero .standfirst {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .back-link {
+      padding: 1.5rem 1.5rem 0;
+      max-width: calc(680px + 3rem);
+      margin: 0 auto;
+      display: block;
+    }
+    .back-link a { color: var(--muted); font-size: 0.8rem; }
+    .back-link a:hover { color: var(--text); }
+
+    .dfe-quote {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+      font-style: italic;
+    }
+    .dfe-quote span {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .school-quote {
+      background: #1a1008;
+      border: 1px solid #3a2a10;
+      border-left: 3px solid #ff9900;
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+      font-style: italic;
+    }
+    .school-quote span {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.72rem;
+      color: #996600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pullquote {
+      border-left: 3px solid var(--accent);
+      padding: 0.5rem 0 0.5rem 1.25rem;
+      margin: 2rem 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .problem-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+    }
+    .problem-item-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      font-family: var(--font-display);
+    }
+    .problem-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+    }
+
+    .demands-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      counter-reset: demands;
+    }
+    .demand-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem 1rem 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .demand-num {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      letter-spacing: -0.04em;
+    }
+    .demand-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+    }
+    .demand-item strong { color: var(--text); }
+
+    .ps-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .ps-box-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-family: var(--font-display);
+    }
+    .ps-box p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #c0c0c0;
+      margin-bottom: 1rem;
+    }
+    .ps-box p:last-child { margin-bottom: 0; }
+
+    .coming-soon {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .coming-soon::before {
+      content: '⏳';
+      font-size: 0.9rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    .footnote {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">AGSB<span>SPEAKS</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../polls.html">Polls</a></li>
+      <li><a href="../petitions.html">Petitions</a></li>
+      <li><a href="../articles.html">Articles</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../login.html" class="nav-cta">Join</a></li>
+    </ul>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="back-link"><a href="../articles.html">← All articles</a></div>
+
+  <div class="article-hero">
+    <div class="article-hero-meta">
+      <span>June 2026</span>
+      <span class="tag">Analysis</span>
+      <span>Published anonymously</span>
+    </div>
+    <h1>A punishment problem, not a phone problem</h1>
+    <p class="standfirst">
+      We do not oppose the phone ban. We oppose what was bolted onto it a confiscation regime so severe that even the government guidance behind it never asked for it.
+    </p>
+  </div>
+
+  <div class="article-body">
+
+    <p>
+      Let us be clear from the outset: <strong>this is not an argument against banning phones.</strong> Phones being switched off and away during the school day is sensible, and soon to be expected of every school in the country. We do not dispute that.
+    </p>
+
+    <p>
+      But here is the part that often gets lost. <strong>AGSB already banned phones.</strong> They were not permitted during the school day before this year. What changed was not the rule, it was the punishment. The new policy introduced an immediate confiscation of three to five school days, a weekend storage rule, and punishment for a phone beeping in your bag. The ban was already here. What arrived this year was the severity, and with that severity came the loss of proportionality.
+    </p>
+
+    <p>
+      Severity is exactly the thing the government guidance leaves to the school's discretion. Which means it is exactly the thing that can be questioned. This article sets out where and why the school should alter its approach. <strong>The ban is justified. The punishment and its application are not.</strong>
+    </p>
+
+    <hr class="divider" />
+
+    <h2>What the guidance actually says</h2>
+
+    <p>
+      The school's policy leans heavily on the Department for Education's guidance, <em>Mobile phones in schools</em>, updated February 2026. Under Section 36 of the Children's Wellbeing and Schools Act 2026, schools must now "have regard to" this guidance, it carries the force of law.
+    </p>
+
+    <p>
+      But making the guidance statutory cuts both ways. The school cannot treat the bits it likes the ban as binding, while ignoring the parts it finds inconvenient. And the part it has most conspicuously ignored is the one the guidance repeats very often: <strong>proportionality.</strong>
+    </p>
+
+    <div class="dfe-quote">
+      "Staff should consider whether the confiscation is proportionate and consider any special circumstances relevant to the case."
+      <span>DfE — Mobile phones in schools, Feb 2026</span>
+    </div>
+
+    <div class="dfe-quote">
+      "Headteachers are backed by DfE to confiscate mobile phones... for whatever length of time they deem proportionate."
+      <span>DfE — Mobile phones in schools, Feb 2026</span>
+    </div>
+
+    <p>
+      The word proportionate is not decoration. The guidance is not saying confiscate for as long as you like. It is saying the length must be justified by the offence. A five-day confiscation — seven days including a weekend that doesn't count toward the ban — for a phone that buzzed once in a bag is extremely difficult to defend against the guidance's own standard. Proportionality is now a legal requirement. AGSB has stretched it to breaking point.
+    </p>
+
+    <hr class="divider" />
+
+    <h2>The line the guidance draws that our school refuses to</h2>
+
+    <p>
+      The proportionality problem becomes even clearer when you look at how the DfE distinguishes between different types of breach:
+    </p>
+
+    <div class="dfe-quote">
+      "Schools should feel confident to use their power to confiscate mobile phones or similar devices as a disciplinary penalty where their policy is clearly breached, for instance where a mobile phone is used by a pupil or is heard ringing in a pupil's bag."
+      <span>DfE — Mobile phones in schools, Feb 2026</span>
+    </div>
+
+    <p>
+      Notice what the guidance does here. It lists two examples a phone being <em>used,</em> and one merely <em>heard ringing in a bag</em>, as distinct situations both worthy of action, but it does not suggest they are the same act warranting the same response. AGSB's policy collapses that distinction entirely. A phone glimpsed before 8:40am, an accidental notification, and deliberate use in the middle of a lesson all receive identical punishment. The guidance separates them. The school does not.
+    </p>
+
+    <div class="pullquote">
+      There is a meaningful moral and practical difference between a deliberate act and a genuine mistake. Every other area of school discipline recognises this. The phone policy is the one place it has been abandoned.
+    </div>
+
+    <hr class="divider" />
+
+    <h2>The weekend rule that exists nowhere but here</h2>
+
+    <p>
+      Read the entire DfE guidance and you will not find a single mention of weekend storage, rollover periods, or phones held in a safe across a Saturday and Sunday. It does not exist in the document. It is entirely AGSB's invention.
+    </p>
+
+    <p>
+      The effect is this: a phone confiscated on a Thursday is not returned until the following week. The weekend is absorbed into the punishment without counting toward it. So an offence on a Monday carries a three-day punishment — but the same offence on a Thursday adds two extra days on top. That is not proportionality. It is arbitrary, and it is illogical.
+    </p>
+
+    <hr class="divider" />
+
+    <h2>The school goes further than the law requires</h2>
+
+    <div class="dfe-quote">
+      "The DfE expects schools to implement a policy whereby pupils do not have access to their mobile phone throughout the school day including during lessons, the time between lessons, breaktimes and lunchtime."
+      <span>DfE — Mobile phones in schools, Feb 2026</span>
+    </div>
+
+    <p>
+      The school day, as defined by the DfE, is lessons, between lessons, break, and lunch. AGSB's policy runs from the moment a student arrives on site until 3:20pm. A student whose phone is visible at 8:00am — before the bell, before the school day has formally started — is subject to immediate confiscation. The guidance does not require this. AGSB invented this extension entirely.
+    </p>
+
+    <p>Now look at how the school describes its own policy:</p>
+
+    <div class="school-quote">
+      "There will be no exceptions. The Department for Education (DfE) expects all schools to operate as mobile phone-free environments by default. Therefore, any student found using their phone — whether to check the time, view their timetable, access online homework platforms, use social media, or make calls or texts — at any point from when they arrive on school site until 3:20pm will have their device confiscated. Students will be expected to comply immediately and without challenge."
+      <span>AGSB Mobile Phone and Smart Devices Policy, 2026–27</span>
+    </div>
+
+    <p>We see three problems in this single paragraph:</p>
+
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-item-label">Problem 1 "No exceptions"</div>
+        <p>The DfE does not say no exceptions. It says confiscation must be proportionate and that staff should "consider any special circumstances relevant to the case." A blanket no-exceptions rule is the school's choice, not a government requirement.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-item-label">Problem 2 "From when they arrive on site"</div>
+        <p>The DfE defines the school day as lessons, between lessons, break, and lunch nothing about arrival on site. A student with their phone out at 8:00am before the bell has gone is not, by the DfE's own definition, in the school day yet. AGSB invented this extension. The guidance did not ask for it.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-item-label">Problem 3 Checking the time = using social media</div>
+        <p>The guidance distinguishes between a phone being used and one ringing in a bag. Checking a timetable in break and scrolling through Instagram in a lesson are not the same act. The guidance says consider circumstances. The school needlessly insists there are none to consider.</p>
+      </div>
+    </div>
+
+    <p>
+      And then there is the final line: <em>"Students will be expected to comply immediately and without challenge."</em>
+    </p>
+
+    <p>
+      The guidance asks schools to build intrinsic motivation and student understanding to bring students into the reasoning so they want to follow the policy. A rule that explicitly removes the right to question or explain is the opposite of that model.
+    </p>
+
+    <div class="pullquote">
+      We are not telling anyone to break the rules. We are telling you to use your voice. Ask why. Ask whether it is proportionate. Ask what evidence it is based on. Ask why a weekend counts for nothing. These are not acts of defiance — they are the basic questions any reasonable person is entitled to ask.
+    </div>
+
+    <p>
+      Comply with the rule. Challenge the rationale. That is not the same thing, and no one can punish you for thinking.
+    </p>
+
+    <hr class="divider" />
+
+    <h2>What we are actually asking for</h2>
+
+    <p>
+      We are not against the ban. We are asking the school to make its enforcement proportionate exactly as the DfE guidance asks.
+    </p>
+
+    <div class="demands-list">
+      <div class="demand-item">
+        <div class="demand-num">1</div>
+        <p><strong>Distinguish between deliberate use and a genuine mistake.</strong> As the guidance itself does. A minor, non-disruptive incident should not carry the same penalty as deliberate classroom use. This applies to first offences and to repeated minor incidents alike.</p>
+      </div>
+      <div class="demand-item">
+        <div class="demand-num">2</div>
+        <p><strong>End the weekend rollover.</strong> A confiscation should count school days only. Nothing in the guidance supports absorbing weekends into a ban  and the arbitrary variation in punishment depending on which day of the week an incident occurs is indefensible.</p>
+      </div>
+      <div class="demand-item">
+        <div class="demand-num">3</div>
+        <p><strong>Shorten first-offence confiscations.</strong> Three to five days is at the most punitive end of any policy in the country. The old system was working. Escalating it was unnecessary, and the evidence suggests punitive regimes backfire.</p>
+      </div>
+      <div class="demand-item">
+        <div class="demand-num">4</div>
+        <p><strong>Define the school day consistently with the DfE.</strong> Enforcement that begins before the school day has started by the government's own definition is not required and not justified.</p>
+      </div>
+    </div>
+
+    <p>
+      The DfE handed schools flexibility in how to enforce this ban. AGSB chose the harshest reading available, applied it to a student body the evidence barely covers, invented a weekend rule found in no guidance, extended the policy beyond the school day, and did all of it with punishments that have clearly not been properly considered. None of that was required. All of it can be reconsidered.
+    </p>
+
+    <div class="coming-soon">
+      We will publish a larger and more detailed set of demands soon, based on results from our polling.
+    </div>
+
+    <hr class="divider" />
+
+    <div class="ps-box">
+      <div class="ps-box-label">P.S. Just in case you were curious 😉</div>
+
+      <p>
+        The phone policy's rationale claims "a growing body of evidence" that phones harm learning. The real picture is far messier, and crucially, the strongest evidence does not apply to a school like this one.
+      </p>
+
+      <p>
+        The most cited UK study, from the London School of Economics, found that banning phones improved results for the lowest-achieving students by over 14%. High achievers? No significant impact. They could focus regardless of phone policy. AGSB is a selective grammar school. The single piece of research most often used to justify phone bans found it makes little measurable difference to students like the ones here.
+      </p>
+
+      <p>
+        The evidence base gets weaker from there. A 2024 meta-analysis found phone bans had a real but modest effect, and recommended they be paired with education, not punishment, and evaluated regularly. A 2025 study of Dutch schools found full bans produced no improvement in wellbeing or bullying, and were associated with lower student-teacher connectedness. Most strikingly, researchers have warned that bans "structured punitively" can create a negative school climate linked to higher rates of cyberbullying.
+      </p>
+
+      <p>
+        That last finding should give the school real pause. The more punitive the regime, the more counterproductive it may be, the precise opposite of what the policy claims to achieve.
+      </p>
+    </div>
+
+    <p class="footnote">
+      Sources: DfE, <em>Mobile phones in schools</em> (updated Feb 2026); Children's Wellbeing and Schools Act 2026, s.36; Beland &amp; Murphy, <em>Ill Communication</em>, LSE Centre for Economic Performance; Böttger &amp; Zierer (2024) meta-analysis; EPoSS Study (2024–25); Shanker Institute review of phone-ban research (2025). AGSB Mobile Phone and Smart Devices Policy 2026–27.
+    </p>
+
+  </div>
+
+  <footer>
+    <p>AGSB<span style="color:var(--accent)">SPEAKS</span> · Independent · Student-run · All data public · <a href="../privacy.html" style="color:var(--muted);">Privacy</a></p>
+  </footer>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>
